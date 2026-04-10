@@ -1,0 +1,59 @@
+﻿@page "/Enrollment/delete{Id:int}"
+@rendermode InteractiveWebAssembly
+@using SistemaBlazor.Models
+@inject NavigationManager Nav
+@inject EnrollmentService _service
+
+<div class="text-center">
+    <h3 class="display-4 p-3 shadow">Deseja realmente excluir uma inscrição?</h3>
+    <p class="text-center mt-5">Registro da inscrição:(@newEnrollment.RegistrationDate)</p>
+    <p class="text-center mb-4">Status da inscrição:(@newEnrollment.Status)</p>
+
+</div>
+
+<div class="d-grid gap-2">
+    <button type="button" class="btn btn-danger" @onclick="DeleteAsync">Excluir</button>
+    <button type="button" class="btn btn-dark" @onclick="ReturnAsync">Voltar</button>
+</div>
+
+<footer class="footer text-muted">
+    <div class="container text-primary">
+        &copy; 2026 - Sistema de cadastro
+    </div>
+</footer>
+
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    Enrollment newEnrollment = new Enrollment();
+
+    List<Enrollment> enrollment = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        enrollment = await _service.Initialize();
+
+        newEnrollment = enrollment.FirstOrDefault(i => i.Id == Id);
+    }
+
+    private async Task DeleteAsync()
+    {
+        var remove = await _service.DeleteAsync(newEnrollment);
+
+        if(remove)
+        {
+            Nav.NavigateTo($"/");
+        }
+        else
+        {
+            Console.WriteLine("Error ao tentar excluir");
+        }
+    }
+
+    private async Task ReturnAsync()
+    {
+        Nav.NavigateTo($"Enrollment/");
+    }
+}

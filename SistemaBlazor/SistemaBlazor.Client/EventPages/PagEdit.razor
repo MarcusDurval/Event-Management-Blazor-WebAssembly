@@ -1,0 +1,84 @@
+﻿@page "/Event/Edit{id:int}"
+@rendermode InteractiveWebAssembly
+@using SistemaBlazor.Models
+@using SistemaBlazor.Service
+@inject ServiceEvent _serviceEvent
+@inject NavigationManager Nav
+
+<h4 class="mb-3 b-2">Pagina de edição</h4>
+
+<form>
+    <div class="mb-3">
+        <label for="" class="form-label">Título</label>
+        <input type="text" class="form-control" @bind-value="SelectEvent.Title">
+    </div>
+    <div class="mb-3">
+        <label for="" class="form-label">Descrição</label>
+        <input type="text" class="form-control" @bind-value="SelectEvent.Description">
+    </div>
+    <div class="mb-3">
+        <label for="" class="form-label">Data e Hora</label>
+        <input type="datetime-local" class="form-control" @bind-value="SelectEvent.Datetime">
+    </div>
+    <div class="mb-3">
+        <label for="" class="form-label">Local</label>
+        <input type="text" class="form-control" @bind-value="SelectEvent.Location">
+    </div>
+    <div class="mb-3">
+        <label for="" class="form-label">Capacidade Maxima</label>
+        @* <InputNumber class="form-control" @bind-Value="SelectEvent.Maximum_Capacity" /> *@
+        <input type="number" class="form-control" @bind-value="SelectEvent.Maximum_Capacity">
+    </div>
+
+    <button type="button" class="btn btn-success" @onclick="SaveAsync">Salvar</button>
+    <button type="button" class="btn btn-dark" @onclick="ReturnAsync">Voltar</button>
+
+
+</form>
+
+
+<footer class="mt-4 footer text-muted">
+    <div class=" text-primary">
+        &copy; 2026 - Sistema de cadastro
+    </div>
+</footer>
+
+
+@code {
+    [Parameter]
+    public int id { get; set; }
+
+    List<Event> events = new();
+
+    private Event SelectEvent = new Event();
+
+    protected override async Task OnInitializedAsync()
+    {
+        events = await _serviceEvent.GetAsync();
+
+        SelectEvent = events.FirstOrDefault(e => e.Id == id);
+    }
+
+    private async Task SaveAsync()
+    {
+        var saveAsync = await _serviceEvent.AlterAsync(SelectEvent);
+
+        if (saveAsync)
+        {
+            Nav.NavigateTo("Event");
+            Console.WriteLine(SelectEvent.Maximum_Capacity);
+        }
+        else
+        {
+            Console.WriteLine("Erro ao salvar o evento.");
+        }
+    }
+
+    private async Task ReturnAsync()
+    {
+        Nav.NavigateTo($"Event");
+    }
+
+
+
+}

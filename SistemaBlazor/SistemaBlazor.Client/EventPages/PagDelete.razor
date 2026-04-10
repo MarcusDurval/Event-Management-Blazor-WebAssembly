@@ -1,0 +1,67 @@
+﻿@page "/Event/Delete{Id:int}"
+@rendermode InteractiveWebAssembly
+@using SistemaBlazor.Models
+@using SistemaBlazor.Service
+@inject ServiceEvent _service
+@inject NavigationManager nav
+
+<div class="text-center">
+    <h3 class="display-4 p-3 shadow">Realmente deseja excluir?</h3>
+    <p class="text-center mt-5">Titulo do evento:(@Event.Title,)</p>
+    <p class="text-center mb-4">Descrição do evento:(@Event.Description)</p>
+
+</div>
+
+<div class="d-grid gap-2">
+    <button type="button" class="btn btn-danger btn-lg" @onclick="DeleteAsync">Excluir</button>
+    <button type="button" class="btn btn-dark btn-lg" @onclick="ReturnAsync">Cancelar</button>
+</div>
+
+
+<footer class="mt-4 footer text-muted">
+    <div class="text-primary">
+        &copy; 2026 - Sistema de cadastro
+    </div>
+</footer>
+
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private Event Event = new Event();
+
+    List<Event> listEvent = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        listEvent = await _service.GetAsync();
+
+        Event =  listEvent.FirstOrDefault(e => e.Id == Id);
+    }
+
+    private async Task DeleteAsync()
+    {
+        var remove = await _service.DeleteAsync(Event);
+
+        if (remove)
+        {
+            nav.NavigateTo($"Event/");
+        } 
+        else
+        {
+            Console.WriteLine("Deu erro, tente novamente");
+        }
+
+        if (Event.Enrollments?.Count > 0)
+        {
+            Console.WriteLine("Não é possível deletar um evento que possui inscritos.");
+            return;
+        }
+    }
+
+    private async Task ReturnAsync()
+    {
+        nav.NavigateTo("Event/");
+    }
+}

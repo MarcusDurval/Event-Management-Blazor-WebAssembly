@@ -1,0 +1,72 @@
+﻿@page "/participant"
+@rendermode InteractiveWebAssembly
+@using SistemaBlazor.Models
+@inject HttpClient _http
+@inject ParticipantService _service
+@inject NavigationManager Nav
+
+<div class="d-flex justify-content-between mb-2 b-2 ">
+    <h4>Participantes</h4>
+    <button type="button" class="btn btn-dark" @onclick="Create_participant">+ Novo Participante</button>
+</div>
+
+<div class="container d-flex justify-content-center text-center w-100">
+    <table class="table table-bordered shawdon">
+        <thead>
+            <tr>
+                <th scope="col">Identificador</th>
+                <th scope="col">Nome</th>
+                <th scope="col">E-mail</th>
+                <th scope="col">Data do registro</th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in listParticipant)
+            {
+                <tr>
+                    <td>@p.Id</td>
+                    <td>@p.Name</td>
+                    <td>@p.Email</td>
+                    <td>@p.DateRegistration.ToString("dd/MM/yyyy/ HH:mm")</td>
+                    <td><button type="button" class="btn btn-warning" @onclick="() => Edit_participant(p.Id)">Editar</button></td>
+                    <td><button type="button" class="btn btn-danger" @onclick="() => Delete_participant(p.Id)">Excluir</button></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<footer class="footer text-muted">
+    <div class="container text-primary">
+        &copy; 2026 - Sistema de cadastro
+    </div>
+</footer>
+
+
+@code {
+    private Participant participant = new Participant();
+
+    List<Participant> listParticipant = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        listParticipant = await _service.Initialize();
+    }
+
+    private void Create_participant()
+    {
+        Nav.NavigateTo("participant/create");
+    }
+
+    private void Edit_participant(int id)
+    {
+        Nav.NavigateTo($"participant/edit{id}");
+    }
+
+    private void Delete_participant(int id)
+    {
+        Nav.NavigateTo($"participant/delete{id}");
+    }
+}

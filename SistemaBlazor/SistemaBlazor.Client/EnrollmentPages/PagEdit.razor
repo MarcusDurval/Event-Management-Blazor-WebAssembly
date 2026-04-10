@@ -1,0 +1,76 @@
+﻿@page "/Enrollment/edit{id:int}"
+@using SistemaBlazor.Models
+@rendermode InteractiveWebAssembly
+@inject NavigationManager Nav
+@inject EnrollmentService _service
+
+<div class="container">
+    <h3>Editar dados da inscrição.</h3>
+</div>
+
+<form>
+
+    <div class="mb-3">
+        <label for="" class="form-label">ID do evento</label>
+        <input type="number" class="form-control" @bind-value="enrollment.EventId"/>
+    </div>
+    <div class="mb-3">
+        <label for="" class="form-label">ID do participante</label>
+        <input type="number" class="form-control" @bind-value="enrollment.ParticipantId"/>
+    </div>
+    <div class="mb-3">
+        <label for="" class="form-label">Registro da data</label>
+        <input type="datetime-local" class="form-control" @bind-value="enrollment.RegistrationDate" >
+    </div>
+
+    <div class="mb-3">
+        <label for="" class="form-label">Status</label>
+        <input type="text" class="form-control" @bind-value="enrollment.Status">
+    </div>
+
+    <button type="button" class="btn btn-success" @onclick="saveEditAsync">Salvar</button>
+    <button type="button" class="btn btn-dark" @onclick="ReturnAsync">Voltar</button>
+</form>
+
+<footer class="mt-4 footer text-muted">
+    <div class=" text-primary">
+        &copy; 2026 - Sistema de cadastro
+    </div>
+</footer>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    Enrollment enrollment = new Enrollment();
+
+    List<Enrollment> listEnrollment = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        listEnrollment = await _service.Initialize();
+
+        enrollment = listEnrollment.FirstOrDefault(i => i.Id == Id);
+    }
+
+    private async Task saveEditAsync()
+    {
+        var edit = await _service.EditAsync(enrollment);
+
+        if (edit)
+        {
+            Nav.NavigateTo($"/");
+        }
+        else
+        {
+            Console.WriteLine($"Algo deu erro, tente novamente{edit}");
+        }
+    }
+
+    private async Task ReturnAsync()
+    {
+        Nav.NavigateTo("Enrollment/");
+    }
+
+
+}

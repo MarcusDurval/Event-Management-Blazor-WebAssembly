@@ -1,0 +1,67 @@
+﻿@page "/Enrollment/create"
+@using SistemaBlazor.Models
+@rendermode InteractiveWebAssembly
+@inject NavigationManager Nav
+@inject EnrollmentService _service
+
+<div class="container">
+    <h3 class="d-flex justify-content-center mb-5">Inscrições</h3>
+    <form>
+        <div class="mb-3">
+            <label for="" class="form-label">Identificador do evento</label>
+            <input type="number" class="form-control" @bind-value="enrollment.EventId" />
+        </div>
+        <div class="mb-3">
+            <label for="" class="form-label">Identificador do participante</label>
+            <input type="number" class="form-control" @bind-value="enrollment.ParticipantId">
+        </div>
+        <div class="mb-3">
+            <label for="" class="form-label">Data de registro</label>
+            <input type="datetime-local" class="form-control" @bind-value="enrollment.RegistrationDate">
+        </div>
+        <div class="mb-3">
+            <label for="" class="form-label">Status</label>
+            <input type="text" class="form-control" @bind-value="enrollment.Status">
+        </div>
+    </form>
+    
+        <button type="button" class="btn btn-success" @onclick="SaveAsync">Criar</button>
+        <button type="button" class="btn btn-dark" @onclick="ReturnAsync">Voltar</button>
+   
+
+</div>
+
+<footer class="mt-4 footer text-muted">
+    <div class="text-primary">
+        &copy; 2026 - Sistema de cadastro
+    </div>
+</footer>
+
+@code {
+    List<Enrollment> Enrollment = new();
+    Enrollment enrollment = new Enrollment();
+
+    protected override async Task OnInitializedAsync()
+    {
+        Enrollment = await _service.Initialize();
+    }
+
+    private async Task SaveAsync()
+    {
+        var save = await _service.addAsync(enrollment);
+
+        if (save)
+        {
+            Nav.NavigateTo($"Enrollment/");
+        } 
+        else
+        {
+            Console.WriteLine("Erro tente novamente!");
+        }
+    }
+
+    private void ReturnAsync()
+    {
+        Nav.NavigateTo("Enrollment/");
+    }
+}

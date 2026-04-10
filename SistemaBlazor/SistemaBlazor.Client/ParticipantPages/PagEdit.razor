@@ -1,0 +1,73 @@
+﻿@page "/participant/edit{id:int}"
+@rendermode InteractiveWebAssembly
+@using SistemaBlazor.Models
+@inject ParticipantService _service
+@inject NavigationManager Nav
+
+<div class="container">
+
+    <h3>Editar os dados do participante</h3>
+
+    <form>
+        <div class="mb-3">
+            <label for="" class="form-label">Nome do participante</label>
+            <input type="text" class="form-control" @bind-value="participant.Name" />
+        </div>
+
+        <div class="mb-3">
+            <label for="" class="form-label">E-mail</label>
+            <input type="email" class="form-control" @bind-value="participant.Email">
+        </div>
+
+        <div class="mb-3">
+            <label for="" class="form-label">Data de Registro</label>
+            <input type="datetime-local" class="form-control" @bind-value="participant.DateRegistration" />
+        </div>
+
+        <button type="button" class="btn btn-success" @onclick="SaveAsync" >Salvar</button>
+        <button type="button" class="btn btn-dark" @onclick="ExitAsync">Voltar</button>
+    </form>
+</div>
+
+<footer class="footer text-muted">
+    <div class="container text-primary">
+        &copy; 2026 - Sistema de cadastro
+    </div>
+</footer>
+
+
+@code {
+    [Parameter]
+    public int id { get; set; }
+
+    private Participant participant = new Participant();
+
+    List<Participant> Listparticipant = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        Listparticipant = await _service.Initialize();
+
+        participant = Listparticipant.FirstOrDefault(p => p.Id == id);
+    }
+
+    private async Task SaveAsync()
+    {
+        var save = await _service.EditAsync(participant);
+
+        if (save)
+        {
+            Nav.NavigateTo("participant/");
+        } 
+        else
+        {
+            Console.WriteLine($"Erro ao salvar o evento {save}.");
+        }
+
+    }
+
+    private async Task ExitAsync()
+    {
+        Nav.NavigateTo("participant/");
+    }
+}

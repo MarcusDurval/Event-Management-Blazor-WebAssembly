@@ -1,0 +1,66 @@
+﻿@page "/participant/create"
+@rendermode InteractiveWebAssembly
+@using SistemaBlazor.Models
+@inject NavigationManager Nav
+@inject ParticipantService _service 
+
+
+<h3 class="d-flex justify-content-center text-center">Seja Bem vindo</h3>
+<form>
+    <div class="mb-3">
+        <label for="" class="form-label">Nome</label>
+        <input type="text" class="form-control" @bind-value="participant.Name">
+    </div>
+    <div class="mb-3">
+        <label for="" class="form-label">E-mail</label>
+        <input type="text" class="form-control" @bind-value="participant.Email">
+    </div>
+    <div class="mb-3">
+        <label for="" class="form-label">Data do Registro</label>
+        <input type="datetime-local" class="form-control" @bind-value="participant.DateRegistration">
+    </div>
+    
+
+    <button type="button" class="btn btn-success" @onclick="SaveAsync">Salvar</button>
+    <button type="button" class="btn btn-dark" @onclick="ExitAsync">Voltar</button>
+</form>
+
+
+<footer class="mt-4 footer text-muted">
+    <div class="text-primary">
+        &copy; 2026 - Sistema de cadastro
+    </div>
+</footer>
+
+
+@code {
+    private Participant participant = new Participant();
+
+    List<Participant> ListParticipant = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        ListParticipant = await _service.Initialize();
+
+    }
+
+    private async Task SaveAsync()
+    {
+        var save = await _service.AddAsync(participant);
+
+        if (save)
+        {
+            Nav.NavigateTo("/");
+        } 
+        else
+        {
+            Console.WriteLine($"Erro ao salvar, tente novamente {save}");
+        }
+    }
+
+    private async Task ExitAsync()
+    {
+        Nav.NavigateTo("participant/");
+    }
+
+}

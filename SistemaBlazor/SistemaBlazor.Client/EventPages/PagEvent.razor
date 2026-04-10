@@ -1,0 +1,83 @@
+﻿@page "/Event"
+@rendermode InteractiveWebAssembly
+@using SistemaBlazor.Models
+@using SistemaBlazor.Service
+@inject HttpClient _http
+@inject ServiceEvent serviceEvent
+@inject NavigationManager Nav
+
+
+<div class="d-flex justify-content-between mb-3 b-2">
+    <h3 class="">Eventos</h3>
+
+    <button class="btn btn-dark" @onclick="CreateEvent">+ Novo Evento</button>
+</div>
+
+<div class="container d-flex justify-content-center text-center">
+
+    <table class="table table-bordered shadow">
+        <thead>
+            <tr>
+                <th scope="col">Identificador</th>
+                <th scope="col">Título</th>
+                <th scope="col">Descrição</th>
+                <th scope="col">Data e Hora</th>
+                <th scope="col">Local</th>
+                <th scope="col">Capacidade Maxima</th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+
+            @foreach (var e in events)
+            {
+                <tr>
+                    <td>@e.Id</td>
+                    <td>@e.Title</td>
+                    <td>@e.Description</td>
+                    <td>@e.Datetime.ToString("dd/MM/yyyy/ HH:mm")</td>
+                    <td>@e.Location</td>
+                    <td>@e.Maximum_Capacity</td>
+                    <td><button class="btn btn-sm btn-warning" @onclick="() => EditEvent(e.Id)">Editar</button></td>
+                    <td><button class="btn btn-sm btn-danger" @onclick="() => DeleteEvent(e.Id)">Excluir</button></td>
+                </tr>
+
+            }
+
+
+        </tbody>
+    </table>
+</div>
+
+<footer class="footer text-muted">
+    <div class="container text-primary">
+        &copy; 2026 - Sistema de cadastro
+    </div>
+</footer>
+
+@code {
+    List<Event> events = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        events = await serviceEvent.GetAsync();
+    }
+
+    private void CreateEvent()
+    {
+        Nav.NavigateTo("Event/Create");
+
+    }
+
+    private void EditEvent(int id)
+    {
+        Nav.NavigateTo($"Event/Edit{id}");
+
+    }
+
+    private void DeleteEvent(int id)
+    {
+        Nav.NavigateTo($"Event/Delete{id}");
+    }
+}

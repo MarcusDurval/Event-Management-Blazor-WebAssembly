@@ -1,0 +1,72 @@
+﻿@page "/Event/Create"
+@rendermode InteractiveWebAssembly
+@using SistemaBlazor.Models
+@using SistemaBlazor.Service
+@inject ServiceEvent _serviceEvent
+@inject NavigationManager Nav
+
+<form>
+    <div class="mb-3">
+        <label for="" class="form-label">Título</label>
+        <input type="text" class="form-control" @bind-value="Events.Title">
+    </div>
+    <div class="mb-3">
+        <label for="" class="form-label">Descrição</label>
+        <input type="text" class="form-control" @bind-value="Events.Description">
+    </div>
+    <div class="mb-3">
+        <label for="" class="form-label">Data e Hora</label>
+        <input type="datetime-local" class="form-control" @bind-value="Events.Datetime">
+    </div>
+    <div class="mb-3">
+        <label for="" class="form-label">Local</label>
+        <input type="text" class="form-control" @bind-value="Events.Location">
+    </div>
+    <div class="mb-3">
+        <label for="" class="form-label">Capacidade Maxima</label>
+        <input type="number" class="form-control" @bind-value="Events.Maximum_Capacity">
+    </div>
+
+    <button type="button" class="btn btn-success" @onclick="SaveAsync">Salvar</button>
+    <button type="button" class="btn btn-dark" @onclick="ReturnAsync">Voltar</button>
+</form>
+
+
+<footer class="mt-4 footer text-muted">
+    <div class="text-primary">
+        &copy; 2026 - Sistema de cadastro
+    </div>
+</footer>
+
+
+
+@code {
+    private Event Events = new Event();
+
+    List<Event> EventList = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        EventList = await _serviceEvent.GetAsync();
+
+    }
+
+    private async Task SaveAsync()
+    {
+        var save = await _serviceEvent.CreateAsync(Events);
+
+        if (save)
+        {
+            Nav.NavigateTo($"Event");
+        }
+        else
+        {
+            Console.WriteLine("Erro ao criar o evento");
+        }
+    }
+
+    private async Task ReturnAsync()
+    {
+        Nav.NavigateTo($"Event");
+    }
+}
