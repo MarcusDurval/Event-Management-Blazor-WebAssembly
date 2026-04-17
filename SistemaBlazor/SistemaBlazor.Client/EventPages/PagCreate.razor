@@ -5,31 +5,39 @@
 @inject ServiceEvent _serviceEvent
 @inject NavigationManager Nav
 
-<form>
+<EditForm Model="@Event">
+    <DataAnnotationsValidator></DataAnnotationsValidator>
+
     <div class="mb-3">
         <label for="" class="form-label">Título</label>
-        <input type="text" class="form-control" @bind-value="Events.Title">
+        <InputText class="form-control" @bind-value="Event.Title" />
+        <ValidationMessage For="(() => Event.Title)"></ValidationMessage>
     </div>
+
     <div class="mb-3">
         <label for="" class="form-label">Descrição</label>
-        <input type="text" class="form-control" @bind-value="Events.Description">
+        <InputText class="form-control" @bind-value="Event.Description" />
+        <ValidationMessage For="(() => Event.Description)"></ValidationMessage>
     </div>
     <div class="mb-3">
         <label for="" class="form-label">Data e Hora</label>
-        <input type="datetime-local" class="form-control" @bind-value="Events.Datetime">
+        <InputDate class="form-control" @bind-value="Event.Datetime" />
+        <ValidationMessage For="(() => Event.Datetime)"></ValidationMessage>
     </div>
     <div class="mb-3">
         <label for="" class="form-label">Local</label>
-        <input type="text" class="form-control" @bind-value="Events.Location">
+        <InputText class="form-control" @bind-value="Event.Location" />
+        <ValidationMessage For="(() => Event.Location)"></ValidationMessage>
     </div>
     <div class="mb-3">
         <label for="" class="form-label">Capacidade Maxima</label>
-        <input type="number" class="form-control" @bind-value="Events.Maximum_Capacity">
+        <InputNumber class="form-control" @bind-value="Event.Maximum_Capacity" />
+        <ValidationMessage For="(() => Event.Maximum_Capacity)"></ValidationMessage>
     </div>
 
     <button type="button" class="btn btn-success" @onclick="SaveAsync">Salvar</button>
     <button type="button" class="btn btn-dark" @onclick="ReturnAsync">Voltar</button>
-</form>
+</EditForm>
 
 
 <footer class="mt-4 footer text-muted">
@@ -41,7 +49,7 @@
 
 
 @code {
-    private Event Events = new Event();
+    private Event Event = new Event();
 
     List<Event> EventList = new();
 
@@ -53,7 +61,7 @@
 
     private async Task SaveAsync()
     {
-        var save = await _serviceEvent.CreateAsync(Events);
+        var save = await _serviceEvent.CreateAsync(Event);
 
         if (save)
         {

@@ -6,29 +6,39 @@
 
 <div class="container">
     <h3 class="d-flex justify-content-center mb-5">Inscrições</h3>
-    <form>
+    <EditForm Model="@enrollment">
+        <DataAnnotationsValidator></DataAnnotationsValidator>
+
         <div class="mb-3">
             <label for="" class="form-label">Identificador do evento</label>
-            <input type="number" class="form-control" @bind-value="enrollment.EventId" />
+            <InputNumber class="form-control" @bind-value="enrollment.EventId" />
+            <ValidationMessage For="(()=> enrollment.EventId)"></ValidationMessage>
         </div>
+
         <div class="mb-3">
             <label for="" class="form-label">Identificador do participante</label>
-            <input type="number" class="form-control" @bind-value="enrollment.ParticipantId">
+            <InputNumber class="form-control" @bind-value="enrollment.ParticipantId" />
+            <ValidationMessage For="(()=> enrollment.ParticipantId)"></ValidationMessage>
         </div>
+
         <div class="mb-3">
             <label for="" class="form-label">Data de registro</label>
-            <input type="datetime-local" class="form-control" @bind-value="enrollment.RegistrationDate">
+            <InputDate class="form-control" @bind-value="enrollment.RegistrationDate" />
+            <ValidationMessage For="(() => enrollment.RegistrationDate)"></ValidationMessage>
         </div>
+
         <div class="mb-3">
             <label for="" class="form-label">Status</label>
-            <input type="text" class="form-control" @bind-value="enrollment.Status">
+            <InputText type="text" class="form-control" @bind-value="enrollment.Status" />
+            <ValidationMessage For="(() => enrollment.Status)"></ValidationMessage>
         </div>
-    </form>
-    
+
         <button type="button" class="btn btn-success" @onclick="SaveAsync">Criar</button>
         <button type="button" class="btn btn-dark" @onclick="ReturnAsync">Voltar</button>
-   
 
+
+    </EditForm>
+    
 </div>
 
 <footer class="mt-4 footer text-muted">

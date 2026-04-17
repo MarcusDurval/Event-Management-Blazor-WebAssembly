@@ -5,32 +5,38 @@
 @inject EnrollmentService _service
 
 <div class="container">
-    <h3>Editar dados da inscrição.</h3>
+    <h3>Pagina de edição.</h3>
 </div>
 
-<form>
-
+<EditForm Model="@enrollment">
+    <DataAnnotationsValidator></DataAnnotationsValidator>
     <div class="mb-3">
         <label for="" class="form-label">ID do evento</label>
-        <input type="number" class="form-control" @bind-value="enrollment.EventId"/>
+        <InputNumber class="form-control" @bind-value="enrollment.EventId"/>
+        <ValidationMessage For="(() => enrollment.EventId)"></ValidationMessage>
     </div>
+
     <div class="mb-3">
         <label for="" class="form-label">ID do participante</label>
-        <input type="number" class="form-control" @bind-value="enrollment.ParticipantId"/>
+        <InputNumber class="form-control" @bind-value="enrollment.ParticipantId" />
+        <ValidationMessage For="(() => enrollment.ParticipantId)"></ValidationMessage>
     </div>
+
     <div class="mb-3">
         <label for="" class="form-label">Registro da data</label>
-        <input type="datetime-local" class="form-control" @bind-value="enrollment.RegistrationDate" >
+        <InputDate class="form-control" @bind-value="enrollment.RegistrationDate" />
+        <ValidationMessage For="(() => enrollment.RegistrationDate)"></ValidationMessage>
     </div>
 
     <div class="mb-3">
         <label for="" class="form-label">Status</label>
-        <input type="text" class="form-control" @bind-value="enrollment.Status">
+        <InputText class="form-control" @bind-value="enrollment.Status" />
+        <ValidationMessage For="(() => enrollment.Status)"></ValidationMessage>
     </div>
 
     <button type="button" class="btn btn-success" @onclick="saveEditAsync">Salvar</button>
     <button type="button" class="btn btn-dark" @onclick="ReturnAsync">Voltar</button>
-</form>
+</EditForm>
 
 <footer class="mt-4 footer text-muted">
     <div class=" text-primary">

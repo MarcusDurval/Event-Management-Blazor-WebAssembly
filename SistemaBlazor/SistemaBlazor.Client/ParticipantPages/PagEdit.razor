@@ -6,31 +6,37 @@
 
 <div class="container">
 
-    <h3>Editar os dados do participante</h3>
+    <h3>Pagina de edição</h3>
 
-    <form>
+    <EditForm Model="@participant">
+        <DataAnnotationsValidator></DataAnnotationsValidator>
+
         <div class="mb-3">
             <label for="" class="form-label">Nome do participante</label>
-            <input type="text" class="form-control" @bind-value="participant.Name" />
+            <InputText class="form-control" @bind-value="participant.Name" />
+            <ValidationMessage For="@(()=> participant.Name)"></ValidationMessage>
         </div>
 
         <div class="mb-3">
             <label for="" class="form-label">E-mail</label>
-            <input type="email" class="form-control" @bind-value="participant.Email">
+            <InputText class="form-control" @bind-value="participant.Email" />
+            <ValidationMessage For="@(() => participant.Email)"></ValidationMessage>
         </div>
 
         <div class="mb-3">
             <label for="" class="form-label">Data de Registro</label>
-            <input type="datetime-local" class="form-control" @bind-value="participant.DateRegistration" />
+            <InputDate class="form-control" @bind-value="participant.DateRegistration" />
+            <ValidationMessage For="(() => participant.DateRegistration)"></ValidationMessage>
         </div>
 
         <button type="button" class="btn btn-success" @onclick="SaveAsync" >Salvar</button>
         <button type="button" class="btn btn-dark" @onclick="ExitAsync">Voltar</button>
-    </form>
+    </EditForm>
 </div>
 
-<footer class="footer text-muted">
-    <div class="container text-primary">
+
+<footer class="mt-4 footer text-muted">
+    <div class=" text-primary">
         &copy; 2026 - Sistema de cadastro
     </div>
 </footer>

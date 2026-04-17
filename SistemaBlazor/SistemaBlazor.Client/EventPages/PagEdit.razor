@@ -7,34 +7,44 @@
 
 <h4 class="mb-3 b-2">Pagina de edição</h4>
 
-<form>
+<EditForm Model="@SelectEvent">
+    <DataAnnotationsValidator></DataAnnotationsValidator>
+
     <div class="mb-3">
         <label for="" class="form-label">Título</label>
-        <input type="text" class="form-control" @bind-value="SelectEvent.Title">
+        <InputText class="form-control" @bind-value="SelectEvent.Title" />
+        <ValidationMessage For="(() => SelectEvent.Title)"></ValidationMessage>
     </div>
+
     <div class="mb-3">
         <label for="" class="form-label">Descrição</label>
-        <input type="text" class="form-control" @bind-value="SelectEvent.Description">
+        <InputText class="form-control" @bind-value="SelectEvent.Description" />
+        <ValidationMessage For="(() => SelectEvent.Description)"></ValidationMessage>
     </div>
+
     <div class="mb-3">
         <label for="" class="form-label">Data e Hora</label>
-        <input type="datetime-local" class="form-control" @bind-value="SelectEvent.Datetime">
+        <InputDate class="form-control" @bind-value="SelectEvent.Datetime" />
+        <ValidationMessage For="(() => SelectEvent.Datetime)"></ValidationMessage>
     </div>
+
     <div class="mb-3">
         <label for="" class="form-label">Local</label>
-        <input type="text" class="form-control" @bind-value="SelectEvent.Location">
+        <InputText class="form-control" @bind-value="SelectEvent.Location" />
+        <ValidationMessage For="(() => SelectEvent.Location)"></ValidationMessage>
     </div>
+
     <div class="mb-3">
         <label for="" class="form-label">Capacidade Maxima</label>
-        @* <InputNumber class="form-control" @bind-Value="SelectEvent.Maximum_Capacity" /> *@
-        <input type="number" class="form-control" @bind-value="SelectEvent.Maximum_Capacity">
+        <InputNumber class="form-control" @bind-value="SelectEvent.Maximum_Capacity" />
+        <ValidationMessage For="(() => SelectEvent.Maximum_Capacity)"></ValidationMessage>
     </div>
 
     <button type="button" class="btn btn-success" @onclick="SaveAsync">Salvar</button>
     <button type="button" class="btn btn-dark" @onclick="ReturnAsync">Voltar</button>
 
 
-</form>
+</EditForm>
 
 
 <footer class="mt-4 footer text-muted">
